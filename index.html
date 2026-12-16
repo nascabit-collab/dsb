@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แดชบอร์ดวิเคราะห์ผลสัมฤทธิ์ทางการเรียนและการวิจัยภาษามลายู</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; padding: 8px; background: #f1f5f9; }
+#mad {
+  --ink: #1e293b;
+  --mut: #64748b;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  color: var(--ink) !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #faf5ff 100%) !important;
+  padding: 28px;
+  border-radius: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  text-align: left;
+}
+#mad, #mad * {
+  font-family: 'Sarabun', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, sans-serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  font-style: normal !important;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+#mad .hd { text-align: center; margin-bottom: 22px; }
+#mad .logo {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px !important; margin: 0 auto 14px;
+  box-shadow: 0 10px 25px rgba(99, 102, 241, .35);
+}
+#mad h2 {
+  font-size: 28px !important; font-weight: 700 !important; line-height: 1.4 !important;
+  margin: 0 0 8px !important; padding: 0 !important; border: 0 !important; text-align: center !important;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #1e40af) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  -webkit-text-fill-color: transparent !important; color: transparent !important;
+}
+#mad .chip {
+  display: inline-block; background: #fff; border-radius: 999px;
+  padding: 6px 20px; font-size: 15px !important; color: var(--mut) !important;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, .08);
+}
+#mad .hbtns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+#mad h3 {
+  font-size: 19px !important; font-weight: 700 !important; line-height: 1.5 !important;
+  margin: 0 0 14px !important; color: var(--ink) !important; padding: 0 !important;
+  background: none !important; border: 0 !important;
+  display: flex; align-items: center; gap: 12px;
+}
+#mad .muted { font-size: 14px !important; color: var(--mut) !important; margin: -6px 0 14px !important; }
+#mad .hi {
+  width: 40px; height: 40px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 19px !important; flex: none; box-shadow: 0 6px 14px rgba(30, 41, 59, .15);
+}
+#mad .hb { background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+#mad .hg { background: linear-gradient(135deg, #10b981, #14b8a6); }
+#mad .ho { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+#mad .hp { background: linear-gradient(135deg, #6366f1, #7c3aed); }
+
+/* Filter Bar & Controls */
+#mad .bar {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
+  justify-content: space-between; background: #fff; border-radius: 20px;
+  padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(30, 41, 59, .07);
+}
+#mad .flt { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+#mad .lbl { font-weight: 600 !important; font-size: 13px !important; display: block; color: #334155 !important; margin-bottom: 4px; }
+#mad select, #mad input[type=text] {
+  font-size: 14px !important; line-height: 1.5 !important; padding: 9px 14px !important;
+  border: 1px solid var(--line) !important; border-radius: 12px !important;
+  background: #f8fafc !important; color: var(--ink) !important; max-width: 100%; height: auto !important;
+}
+#mad input[type=text]:focus, #mad select:focus {
+  border-color: #7c3aed !important; box-shadow: 0 0 0 3px rgba(124, 58, 237, .15) !important; background: #fff !important; outline: none;
+}
+#mad .chk { display: flex; flex-direction: column; gap: 4px; font-size: 13px !important; color: #334155 !important; }
+#mad .chk label { cursor: pointer; font-weight: 600 !important; display: flex; align-items: center; gap: 6px; }
+#mad .exp { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+#mad button, #mad .d-btn {
+  cursor: pointer; font-size: 14px !important; line-height: 1.5 !important;
+  padding: 9px 16px !important; border-radius: 12px !important; border: 0 !important;
+  background: linear-gradient(90deg, #2563eb, #7c3aed) !important; color: #fff !important;
+  font-weight: 600 !important; box-shadow: 0 6px 16px rgba(99, 102, 241, .3);
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important;
+  transition: transform .2s; height: auto !important; width: auto !important;
+}
+#mad button:hover, #mad .d-btn:hover { transform: translateY(-2px); }
+#mad .d-btn-green { background: linear-gradient(90deg, #10b981, #0d9488) !important; box-shadow: 0 6px 16px rgba(16, 185, 129, .3) !important; }
+#mad .d-btn-amber { background: linear-gradient(90deg, #f59e0b, #ef4444) !important; box-shadow: 0 6px 16px rgba(245, 158, 11, .3) !important; }
+#mad .d-btn-soft { background: #fff !important; color: #4338ca !important; border: 1px solid #c7d2fe !important; box-shadow: 0 4px 12px rgba(30, 41, 59, .06) !important; }
+
+#mad .stbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  background: #fff; border-radius: 999px; padding: 6px 18px; font-size: 14px !important;
+  font-weight: 600 !important; color: #4338ca !important; margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, .08);
+}
+
+/* KPI Cards */
+#mad .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 14px; margin-bottom: 16px; }
+#mad .kpis.sub-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-bottom: 22px; }
+#mad .k {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 18px 18px 16px;
+  color: #fff !important; box-shadow: 0 12px 28px rgba(30, 41, 59, .18); transition: transform .25s;
+}
+#mad .k:hover { transform: translateY(-4px) scale(1.02); }
+#mad .k:after {
+  content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px;
+  border-radius: 50%; background: rgba(255, 255, 255, .14);
+}
+#mad .k1 { background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; }
+#mad .k2 { background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important; }
+#mad .k3 { background: linear-gradient(135deg, #f59e0b, #ef4444) !important; }
+#mad .k4 { background: linear-gradient(135deg, #10b981, #0d9488) !important; }
+#mad .k5 { background: linear-gradient(135deg, #6366f1, #7c3aed) !important; }
+#mad .k6 { background: linear-gradient(135deg, #0ea5e9, #2563eb) !important; }
+#mad .k7 { background: linear-gradient(135deg, #ec4899, #be185d) !important; }
+#mad .k8 { background: linear-gradient(135deg, #14b8a6, #0f766e) !important; }
+
+#mad .ic {
+  width: 42px; height: 42px; border-radius: 14px; background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center; font-size: 21px !important; margin-bottom: 10px;
+}
+#mad .k span { font-size: 14px !important; color: #fff !important; display: block; font-weight: 600 !important; opacity: .95; }
+#mad .k b { display: block; font-size: 32px !important; font-weight: 700 !important; color: #fff !important; line-height: 1.3 !important; }
+#mad .k i { display: block; font-size: 13px !important; color: #fff !important; opacity: .88; }
+#mad .pb { height: 6px; background: rgba(255, 255, 255, .3); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+#mad .pb u { display: block; height: 100%; width: 0; background: #fff; border-radius: 999px; transition: width .7s; text-decoration: none; }
+
+/* Panels & Charts */
+#mad .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; margin-bottom: 18px; }
+#mad .p {
+  background: var(--card) !important; border: 1px solid rgba(226, 232, 240, .8);
+  border-radius: 24px; padding: 22px; margin-bottom: 18px; box-shadow: 0 12px 30px rgba(30, 41, 59, .08);
+}
+#mad .grid .p { margin-bottom: 0; }
+#mad .cv { position: relative; height: 280px; }
+#mad .nw { display: none; font-size: 15px !important; color: var(--mut) !important; padding: 8px 0; }
+
+/* Sub-tabs from Dashbord 01 */
+#mad .sub-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+#mad .sub-tab {
+  background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 999px !important;
+  padding: 10px 18px !important; font-size: 14px !important; font-weight: 600 !important;
+  color: #475569 !important; cursor: pointer; box-shadow: 0 4px 12px rgba(30, 41, 59, .06) !important;
+}
+#mad .sub-tab.active {
+  background: linear-gradient(90deg, #2563eb, #7c3aed) !important; color: #fff !important;
+  border-color: transparent !important; box-shadow: 0 8px 20px rgba(99, 102, 241, .4) !important;
+}
+#mad .tab-pane { display: none; }
+#mad .tab-pane.active { display: block; }
+
+/* Tables & Badges */
+#mad .tw { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+#mad table { border-collapse: collapse !important; width: 100% !important; font-size: 14px !important; background: #fff !important; border: 0 !important; margin: 0 !important; }
+#mad th, #mad td {
+  text-align: left !important; padding: 11px 14px !important; border: 0 !important;
+  border-bottom: 1px solid var(--line) !important; white-space: nowrap; color: var(--ink) !important;
+  background: transparent !important; line-height: 1.6 !important; vertical-align: middle !important;
+}
+#mad th { font-weight: 700 !important; background: linear-gradient(90deg, #eff6ff, #faf5ff) !important; color: #1e40af !important; }
+#mad tbody tr:nth-child(even) td { background: #f8fafc !important; }
+#mad td.pos { color: #059669 !important; font-weight: 700 !important; }
+#mad td.neg { color: #dc2626 !important; font-weight: 700 !important; }
+#mad .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px !important; font-weight: 700 !important; }
+#mad .b-ok { background: #dcfce7 !important; color: #166534 !important; }
+#mad .b-warn { background: #fef3c7 !important; color: #92400e !important; }
+#mad .b-bad { background: #ffe4e6 !important; color: #9f1239 !important; }
+#mad .b-info { background: #e0e7ff !important; color: #3730a3 !important; }
+
+/* Executive Summary */
+#mad .sm {
+  border-radius: 28px; padding: 26px; color: #fff !important;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #1e40af 100%) !important;
+  box-shadow: 0 16px 36px rgba(79, 70, 229, .35); text-align: center;
+}
+#mad .sm h3 { color: #fff !important; justify-content: center; font-size: 22px !important; margin-bottom: 16px !important; }
+#mad .sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; margin-bottom: 16px; }
+#mad .m { background: rgba(255, 255, 255, .18); border-radius: 18px; padding: 14px 10px; backdrop-filter: blur(6px); }
+#mad .m b { display: block; font-size: 26px !important; font-weight: 700 !important; color: #fff !important; line-height: 1.4 !important; }
+#mad .m span { display: block; font-size: 14px !important; color: #fff !important; opacity: .9; }
+#mad .sm p { margin: 0 auto !important; max-width: 820px; font-size: 16px !important; color: #fff !important; opacity: .95; }
+#mad .err { background: #fef2f2 !important; border: 1px solid #fca5a5; color: #991b1b !important; padding: 12px 14px; border-radius: 14px; font-size: 15px !important; display: none; margin-bottom: 16px; }
+</style>
+
+<div id="mad">
+  <div class="hd">
+    <div class="logo">📊</div>
+    <h2>แดชบอร์ดวิเคราะห์ผลสัมฤทธิ์ทางการเรียนและการวิจัยภาษามลายู</h2>
+    <span class="chip">ระบบประเมินผลก่อนเรียน–หลังเรียน (Pre-test / Post-test &amp; Research Analytics) · อัปเดตอัตโนมัติทุก 30 วินาที</span>
+    <div class="hbtns">
+      <a href="https://nascabit-collab.github.io/malay-104/" target="_blank" rel="noopener" class="d-btn d-btn-soft">🏠 หน้าหลักรายวิชา 16 หน่วย</a>
+      <button type="button" id="ma-rf">🔄 รีเฟรชข้อมูลล่าสุด</button>
+    </div>
+  </div>
+
+  <div class="err" id="ma-err"></div>
+
+  <!-- แถบกรองข้อมูลและส่งออกไฟล์วิจัย -->
+  <div class="bar">
+    <div class="flt">
+      <div>
+        <label class="lbl">📚 บทเรียน / หน่วยการเรียนรู้:</label>
+        <select id="ma-lesson" aria-label="เลือกบทเรียน"></select>
+      </div>
+      <div>
+        <label class="lbl">📝 ประเภทการทดสอบ:</label>
+        <select id="ma-type" aria-label="เลือกประเภทการทดสอบ">
+          <option value="">ทุกประเภทการทดสอบ</option>
+          <option value="Pre-test">1. Pre-test (ก่อนเรียน)</option>
+          <option value="Practice">2. Practice (ฝึกฝน)</option>
+          <option value="Post-test">3. Post-test (หลังเรียน)</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">📱 อุปกรณ์ผู้เรียน:</label>
+        <select id="ma-device" aria-label="เลือกอุปกรณ์">
+          <option value="">ทั้งหมด (Mobile + Desktop)</option>
+          <option value="Mobile">เฉพาะมือถือ (Mobile)</option>
+          <option value="Desktop">เฉพาะคอมพิวเตอร์ (Desktop)</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">🔍 ค้นหาผู้เรียน:</label>
+        <input type="text" id="ma-search" placeholder="รหัส หรือ ชื่อ-นามสกุล...">
+      </div>
+      <div class="chk">
+        <label><input type="checkbox" id="ma-clean-test" checked> 🧹 กรองแถวทดสอบระบบออก</label>
+        <label style="color:#4338ca!important;"><input type="checkbox" id="ma-pdpa-mask" checked> 👁️ ปิดบังชื่อ-รหัส (PDPA Masking)</label>
+      </div>
+    </div>
+    <div class="exp">
+      <button type="button" class="d-btn d-btn-green" id="ma-exp-paired">📥 ส่งออกตารางจับคู่ Pre-Post (CSV)</button>
+      <button type="button" class="d-btn d-btn-amber" id="ma-exp-raw">📄 ส่งออกบันทึกดิบทั้งหมด (CSV)</button>
+    </div>
+  </div>
+
+  <div class="stbar">
+    <span id="ma-st">⏳ กำลังโหลดข้อมูลจาก Google Sheets...</span>
+    <span id="ma-rec-info" style="color:#64748b;font-weight:400;"></span>
+  </div>
+
+  <!-- การ์ด KPI หลัก 6 ใบ (จาก Malay Dashbord out) -->
+  <div class="kpis">
+    <div class="k k1"><div class="ic">🔢</div><span>จำนวนครั้งที่ทำ</span><b id="a1">-</b><i id="a1s">0 รายการ</i></div>
+    <div class="k k2"><div class="ic">👥</div><span>ผู้เรียนทั้งหมด</span><b id="a2">-</b><i id="a2s">Mobile 0 | Desktop 0</i></div>
+    <div class="k k3"><div class="ic">📝</div><span>เฉลี่ย Pre-test</span><b id="a3">-</b><i id="a3s">0% (0 คน)</i><div class="pb"><u id="a3b"></u></div></div>
+    <div class="k k4"><div class="ic">🏆</div><span>เฉลี่ย Post-test</span><b id="a4">-</b><i id="a4s">0% (0 คน)</i><div class="pb"><u id="a4b"></u></div></div>
+    <div class="k k5"><div class="ic">🚀</div><span>ค่าพัฒนาการ &lt;g&gt;</span><b id="a5">-</b><i id="a5s">Gain เฉลี่ย +0.0</i><div class="pb"><u id="a5b"></u></div></div>
+    <div class="k k6"><div class="ic">⏱️</div><span>เวลาที่ใช้เฉลี่ย</span><b id="a6">-</b><i>วินาที / ครั้ง</i></div>
+  </div>
+
+  <!-- การ์ด KPI เสริมด้านการวิจัย (ผสานจาก Dashbord 01) -->
+  <div class="kpis sub-kpis">
+    <div class="k k8"><div class="ic">🤝</div><span>สอบครบ Pre + Post (Paired)</span><b id="b1">-</b><i id="b1s">ร้อยละ 0 ของผู้เรียนทั้งหมด</i><div class="pb"><u id="b1b"></u></div></div>
+    <div class="k k4"><div class="ic">🎓</div><span>ผ่านเกณฑ์เกียรติบัตร (≥80%)</span><b id="b2">-</b><i id="b2s">ร้อยละ 0 ของผู้สอบ Post-test</i><div class="pb"><u id="b2b"></u></div></div>
+    <div class="k k2"><div class="ic">✍️</div><span>ทำแบบฝึกฝน (Practice)</span><b id="b3">-</b><i id="b3s">ร้อยละ 0 ของผู้เรียนทั้งหมด</i><div class="pb"><u id="b3b"></u></div></div>
+    <div class="k k7"><div class="ic">🚨</div><span>แจ้งเตือนความผิดปกติ</span><b id="b4">-</b><i id="b4s">รายการที่ควรตรวจสอบ</i></div>
+  </div>
+
+  <!-- กราฟวิเคราะห์ผลสัมฤทธิ์หลัก -->
+  <div class="grid">
+    <div class="p"><h3><span class="hi hb">📈</span>เปรียบเทียบผลสัมฤทธิ์ (ร้อยละเฉลี่ย)</h3><div class="cv"><canvas id="ac1" role="img" aria-label="แผนภูมิแท่งเปรียบเทียบคะแนนเฉลี่ยร้อยละ Pre-test Practice และ Post-test"></canvas></div></div>
+    <div class="p"><h3><span class="hi hg">🎯</span>การกระจายของคะแนน (จำนวนครั้ง)</h3><div class="cv"><canvas id="ac2" role="img" aria-label="แผนภูมิแท่งการกระจายของคะแนน"></canvas></div></div>
+  </div>
+
+  <div class="p"><h3><span class="hi ho">⚠️</span>คำศัพท์ / ข้อคำถามที่ตอบผิดบ่อย (Error Analysis)</h3><div class="nw" id="ma-nw">ยังไม่มีข้อมูลคำที่ตอบผิด</div><div class="cv" id="ma-cv3"><canvas id="ac3" role="img" aria-label="แผนภูมิแท่งแนวนอนคำศัพท์ที่ตอบผิดบ่อย"></canvas></div></div>
+
+  <!-- แท็บย่อยสำหรับตารางผู้เรียน กราฟระดับ <g> และระบบคัดกรองข้อมูลวิจัย -->
+  <div class="sub-tabs">
+    <button type="button" class="sub-tab active" data-pane="pane-students">1. ตารางสรุปพัฒนาการและพฤติกรรมผู้เรียนรายบุคคล</button>
+    <button type="button" class="sub-tab" data-pane="pane-hake">2. การจำแนกระดับค่าพัฒนาการสัมพัทธ์ &lt;g&gt;</button>
+    <button type="button" class="sub-tab" data-pane="pane-outliers">3. ระบบตรวจจับความผิดปกติ (Outlier &amp; Data Quality)</button>
+  </div>
+
+  <div id="pane-students" class="p tab-pane active">
+    <h3><span class="hi hp">📋</span>ตารางสรุปพัฒนาการและพฤติกรรมผู้เรียนรายบุคคล</h3>
+    <p class="muted">แสดงคะแนนก่อนเรียน (ครั้งแรก) เทียบกับหลังเรียน (ครั้งล่าสุด) พร้อมคำนวณผลต่าง Gain, ค่าพัฒนาการ Hake's &lt;g&gt; และเกณฑ์เกียรติบัตร (≥ 80%)</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>ผู้เรียน</th>
+            <th>ทำกี่ครั้ง</th>
+            <th>Pre-test</th>
+            <th>ฝึกฝน</th>
+            <th>Post-test</th>
+            <th>Gain (ผลต่าง)</th>
+            <th>&lt;g&gt;</th>
+            <th>เกณฑ์ ≥80%</th>
+            <th>เวลาเฉลี่ย (วิ)</th>
+            <th>ล่าสุด</th>
+            <th>อุปกรณ์</th>
+          </tr>
+        </thead>
+        <tbody id="ma-tb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="pane-hake" class="p tab-pane">
+    <h3><span class="hi hg">🧪</span>การจำแนกผู้เรียนตามระดับค่าพัฒนาการสัมพัทธ์ของเฮก (Hake's Normalized Gain)</h3>
+    <p class="muted">คำนวณเฉพาะผู้เรียนที่ทำแบบทดสอบครบทั้งก่อนเรียนและหลังเรียน (ต่ำ: &lt; 0.30 | ปานกลาง: 0.30–0.69 | สูง: ≥ 0.70)</p>
+    <div class="cv"><canvas id="ac4" role="img" aria-label="แผนภูมิแท่งจำนวนผู้เรียนแยกตามระดับค่าพัฒนาการสัมพัทธ์"></canvas></div>
+  </div>
+
+  <div id="pane-outliers" class="p tab-pane">
+    <h3><span class="hi ho">🚨</span>ระบบคัดกรองคุณภาพข้อมูลการวิจัย (ตรวจสอบความผิดปกติอัตโนมัติ)</h3>
+    <p class="muted">ตรวจจับพฤติกรรมที่อาจกระทบต่อความเที่ยงตรงของข้อมูล เช่น การทำแบบทดสอบเร็วเกินไป (เฉลี่ยน้อยกว่า 3 วินาที/ข้อ) หรือคะแนนหลังเรียนลดลงจากก่อนเรียน</p>
+    <div id="ma-outliers-box"></div>
+  </div>
+
+  <!-- กล่องสรุปภาพรวมผู้บริหาร -->
+  <div class="sm">
+    <h3>✨ สรุปผลสัมฤทธิ์ภาพรวม</h3>
+    <div class="sg">
+      <div class="m"><b id="sm1">-</b><span>ผู้เรียนที่เข้าร่วม</span></div>
+      <div class="m"><b id="sm2">-</b><span>Pre → Post (เฉลี่ย)</span></div>
+      <div class="m"><b id="sm3">-</b><span>คะแนนเพิ่มขึ้น (จุด %)</span></div>
+      <div class="m"><b id="sm4">-</b><span id="sm4s">ระดับพัฒนาการ &lt;g&gt;</span></div>
+    </div>
+    <p id="smt">กำลังประมวลผล...</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/*<![CDATA[*/
+var SHEET_ID = '1ca9X__6DThpOWAB8eWHyZsyiiHG68whFzN_7nBpVpIQ';
+var SHEET_NAME = 'ชีต1';
+var REFRESH_MS = 30000;
+var AMP = String.fromCharCode(38);
+var $ = function(id) { return document.getElementById(id); };
+
+var rows = [], ch1 = null, ch2 = null, ch3 = null, ch4 = null;
+var got = false, live = false, seq = 0;
+var lastFilteredRows = [], lastLearnerList = [];
+
+function h(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text !== undefined) { e.textContent = text; }
+  if (cls) { e.className = cls; }
+  return e;
+}
+function txt(c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')) : ''; }
+function num(c) { if (!c || c.v == null) { return NaN; } return Number(c.v); }
+function toDate(c) {
+  if (!c) { return null; }
+  var v = c.v;
+  if (typeof v === 'string') {
+    var m = /^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/.exec(v);
+    if (m) { return new Date(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)); }
+  }
+  var s = c.f || (typeof v === 'string' ? v : '');
+  var p = /(\d+)\/(\d+)\/(\d+),?\s*(\d+):(\d+)(?::(\d+))?/.exec(s);
+  if (!p) { return null; }
+  var y = +p[3]; if (y > 2400) { y -= 543; }
+  return new Date(y, +p[2] - 1, +p[1], +p[4], +p[5], +(p[6] || 0));
+}
+
+function isTestAccount(id, name) {
+  var s = String(id || '').trim().toUpperCase();
+  var n = String(name || '').toLowerCase();
+  return s === '' || s === 'TEST' || s === '0000' || s === '9999' || s === '1234' ||
+    n.indexOf('test') !== -1 || n.indexOf('ทดสอบ') !== -1 || n.indexOf('admin') !== -1;
+}
+
+function mask(name, id) {
+  var shouldMask = $('ma-pdpa-mask').checked;
+  if (!shouldMask) { return (name || 'ไม่ระบุ') + ' (' + id + ')'; }
+  var p = (name || '').trim().split(/\s+/);
+  var n = p[0] || 'ไม่ระบุ';
+  if (p.length > 1) { n += ' ' + p[1].charAt(0) + '.'; }
+  return n + ' (…' + String(id || '').slice(-3) + ')';
+}
+
+function fmtTime(d) { return d.toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+function pc(r) { return r.total ? r.score / r.total * 100 : 0; }
+function avg(a) { if (!a.length) { return null; } var s = 0; a.forEach(function(x) { s += x; }); return s / a.length; }
+function fx(v, n) { return v === null ? '-' : v.toFixed(n); }
+
+function showErr(msg) {
+  var e = $('ma-err');
+  e.style.display = 'block';
+  e.textContent = msg;
+  $('ma-st').textContent = live ? '⚠️ ใช้ข้อมูลล่าสุดที่โหลดได้' : '⚠️ แสดงข้อมูลสำรอง ณ 21 พ.ย. 2026';
+}
+
+function load() {
+  got = false;
+  var tk = ++seq;
+  $('ma-st').textContent = '⏳ กำลังซิงก์ข้อมูลจาก Google Sheets...';
+  var old = $('ma-js'); if (old) { old.parentNode.removeChild(old); }
+  var s = document.createElement('script'); s.id = 'ma-js';
+  s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?sheet=' + encodeURIComponent(SHEET_NAME) + AMP + 'tqx=responseHandler:maCb' + AMP + '_=' + Date.now();
+  s.onerror = function() { showErr('เชื่อมต่อ Google Sheets ไม่ได้ จึงแสดงข้อมูลสำรองแทน'); };
+  document.body.appendChild(s);
+  setTimeout(function() {
+    if (tk === seq && !got) {
+      showErr('อ่านข้อมูลจาก Google Sheets ไม่ได้ (ตรวจสอบว่าแชร์ชีตเป็น "ทุกคนที่มีลิงก์ดูได้" และชื่อแท็บตรงกับ SHEET_NAME) จึงแสดงข้อมูลสำรองแทน');
+    }
+  }, 6000);
+}
+
+window.maCb = function(res) {
+  got = true;
+  if (!res || res.status === 'error' || !res.table) {
+    showErr('Google Sheets ไม่อนุญาตให้อ่านข้อมูล ตรวจสอบการแชร์ชีต จึงแสดงข้อมูลสำรองแทน');
+    return;
+  }
+  var out = [];
+  res.table.rows.forEach(function(r) {
+    var c = r.c || [];
+    var sc = num(c[5]);
+    var id = txt(c[1]).replace(/^'/, '').trim();
+    if (id === '' || isNaN(sc)) { return; }
+    var tot = num(c[6]);
+    out.push({
+      ts: toDate(c[0]),
+      id: id,
+      name: txt(c[2]).trim(),
+      lesson: txt(c[3]).trim(),
+      type: txt(c[4]).trim(),
+      score: sc,
+      total: isNaN(tot) ? 0 : tot,
+      sec: num(c[8]),
+      wrong: txt(c[12]),
+      dev: txt(c[13]).trim()
+    });
+  });
+  rows = out;
+  if (res !== SNAP) { live = true; }
+  $('ma-err').style.display = 'none';
+  fillLessons();
+  render();
+  $('ma-st').textContent = '✅ อัปเดตล่าสุด ' + new Date().toLocaleTimeString('th-TH');
+};
+
+function fillLessons() {
+  var sel = $('ma-lesson'), cur = sel.value, ls = [], seen = {};
+  rows.forEach(function(r) {
+    if (r.lesson === '' || seen[r.lesson]) { return; }
+    seen[r.lesson] = 1;
+    ls.push(r.lesson);
+  });
+  var key = ls.join('|');
+  if (sel.getAttribute('data-k') === key) { return; }
+  sel.setAttribute('data-k', key);
+  sel.innerHTML = '';
+  var o = h('option', 'ทุกบทเรียน / ทุกหน่วยการเรียนรู้'); o.value = ''; sel.appendChild(o);
+  ls.forEach(function(l) { var x = h('option', l); x.value = l; sel.appendChild(x); });
+  sel.value = cur;
+}
+
+function draw(ch, id, labels, data, colors, horiz, max) {
+  if (typeof Chart === 'undefined') { return ch; }
+  if (ch) {
+    ch.data.labels = labels;
+    ch.data.datasets[0].data = data;
+    ch.data.datasets[0].backgroundColor = colors;
+    ch.update();
+    return ch;
+  }
+  if (!window.maF) {
+    window.maF = 1;
+    Chart.defaults.font.family = "'Sarabun','Noto Sans Thai',Tahoma,sans-serif";
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = '#334155';
+  }
+  var o = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eef2f7' } }, x: { grid: { display: false } } }
+  };
+  if (max) { o.scales.y.max = max; o.scales.y.ticks.precision = undefined; }
+  if (horiz) { o.indexAxis = 'y'; o.scales = { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eef2f7' } }, y: { grid: { display: false } } }; }
+  return new Chart($(id), {
+    type: 'bar',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderRadius: 10, borderSkipped: false }] },
+    options: o
+  });
+}
+
+function render() {
+  var f = $('ma-lesson').value;
+  var t = $('ma-type').value;
+  var devF = $('ma-device').value.toLowerCase();
+  var qSearch = $('ma-search').value.trim().toLowerCase();
+  var cleanTest = $('ma-clean-test').checked;
+
+  var d = rows.filter(function(r) {
+    if (cleanTest && isTestAccount(r.id, r.name)) { return false; }
+    if (f !== '' && r.lesson !== f) { return false; }
+    if (t !== '' && r.type !== t) { return false; }
+    if (devF !== '' && r.dev.toLowerCase().indexOf(devF) === -1) { return false; }
+    if (qSearch !== '' && r.id.toLowerCase().indexOf(qSearch) === -1 && r.name.toLowerCase().indexOf(qSearch) === -1) { return false; }
+    return true;
+  });
+
+  lastFilteredRows = d;
+  $('ma-rec-info').textContent = 'แสดงผล ' + d.length + ' รายการ (จากทั้งหมด ' + rows.length + ' แถว)';
+
+  var map = {}, keys = [];
+  d.forEach(function(r) {
+    var k = r.id + '|' + r.lesson;
+    if (!map[k]) { map[k] = { id: r.id, name: r.name, lesson: r.lesson, list: [] }; keys.push(k); }
+    map[k].list.push(r);
+  });
+
+  var outliers = [];
+  var L = keys.map(function(k) {
+    var s = map[k];
+    s.list.sort(function(a, b) { return (a.ts || 0) - (b.ts || 0); });
+    s.pre = null; s.post = null; s.prac = null; s.sum = 0; s.cnt = 0;
+    s.list.forEach(function(r) {
+      if (r.type === 'Pre-test' && !s.pre) { s.pre = r; }
+      if (r.type === 'Post-test') { s.post = r; }
+      if (r.type === 'Practice') { s.prac = r; }
+      if (!isNaN(r.sec)) { s.sum += r.sec; s.cnt++; }
+
+      // ตรวจจับความผิดปกติ: ทำข้อสอบเร็วเกินไป (น้อยกว่า 3 วินาทีต่อข้อ)
+      if (!isNaN(r.sec) && r.total > 0 && (r.sec / r.total) < 2.5) {
+        outliers.push({
+          id: s.id, name: s.name,
+          msg: 'ทำ ' + r.type + ' (' + r.lesson + ') เร็วผิดปกติ ใช้เวลาเพียง ' + r.sec + ' วินาที สำหรับ ' + r.total + ' ข้อ (เฉลี่ย ' + (r.sec / r.total).toFixed(1) + ' วิ/ข้อ)'
+        });
+      }
+    });
+    s.last = s.list[s.list.length - 1];
+    s.name = s.last.name || s.name;
+    s.gain = null; s.g = null;
+    if (s.pre && s.post) {
+      var tot = s.post.total || s.pre.total;
+      s.gain = s.post.score - s.pre.score;
+      if (tot > s.pre.score) {
+        s.g = s.gain / (tot - s.pre.score);
+      } else if (s.post.score >= tot) {
+        s.g = 1;
+      }
+      if (s.gain < 0) {
+        outliers.push({
+          id: s.id, name: s.name,
+          msg: 'คะแนน Post-test (' + s.post.score + ') ต่ำกว่า Pre-test (' + s.pre.score + ') ใน ' + s.lesson
+        });
+      }
+    }
+    return s;
+  });
+
+  lastLearnerList = L;
+
+  // KPI แถวที่ 1 (Malay Dashbord out)
+  var cP = 0, cR = 0, cT = 0;
+  d.forEach(function(r) {
+    if (r.type === 'Pre-test') { cP++; }
+    if (r.type === 'Practice') { cR++; }
+    if (r.type === 'Post-test') { cT++; }
+  });
+  $('a1').textContent = d.length ? String(d.length) : '-';
+  $('a1s').textContent = 'Pre ' + cP + ' · Practice ' + cR + ' · Post ' + cT;
+
+  var ids = {}, mob = 0, desk = 0;
+  L.forEach(function(s) {
+    if (!ids[s.id]) {
+      ids[s.id] = 1;
+      var dv = (s.last.dev || '').toLowerCase();
+      if (dv.indexOf('mob') > -1) { mob++; }
+      if (dv.indexOf('desk') > -1) { desk++; }
+    }
+  });
+  var nL = Object.keys(ids).length;
+  $('a2').textContent = nL ? String(nL) : '-';
+  $('a2s').textContent = 'Mobile ' + mob + ' | Desktop ' + desk;
+
+  var preA = [], postA = [], pracA = [], gA = [], dA = [];
+  var pairedCount = 0, certCount = 0, pracDoneCount = 0;
+  var gLow = 0, gMid = 0, gHigh = 0;
+
+  L.forEach(function(s) {
+    if (s.pre) { preA.push(pc(s.pre)); }
+    if (s.post) {
+      postA.push(pc(s.post));
+      if (pc(s.post) >= 80) { certCount++; }
+    }
+    if (s.prac) { pracA.push(pc(s.prac)); pracDoneCount++; }
+    if (s.pre && s.post) { pairedCount++; }
+    if (s.g !== null) {
+      gA.push(s.g);
+      if (s.g >= 0.7) { gHigh++; }
+      else if (s.g >= 0.3) { gMid++; }
+      else { gLow++; }
+    }
+    if (s.gain !== null) { dA.push(s.gain); }
+  });
+
+  var aPre = avg(preA), aPost = avg(postA), aPrac = avg(pracA), aG = avg(gA), aD = avg(dA);
+  $('a3').textContent = aPre === null ? '-' : fx(aPre, 1) + '%';
+  $('a3s').textContent = (aPre === null ? '0' : fx(aPre, 1)) + '% (' + preA.length + ' คน)';
+  $('a3b').style.width = (aPre === null ? 0 : Math.min(100, aPre)) + '%';
+
+  $('a4').textContent = aPost === null ? '-' : fx(aPost, 1) + '%';
+  $('a4s').textContent = (aPost === null ? '0' : fx(aPost, 1)) + '% (' + postA.length + ' คน)';
+  $('a4b').style.width = (aPost === null ? 0 : Math.min(100, aPost)) + '%';
+
+  $('a5').textContent = aG === null ? '-' : fx(aG, 2);
+  $('a5s').textContent = 'Gain เฉลี่ย ' + (aD === null ? '+0.0' : (aD >= 0 ? '+' : '') + aD.toFixed(1));
+  $('a5b').style.width = (aG === null ? 0 : Math.max(0, Math.min(100, aG * 100))) + '%';
+
+  var secs = []; d.forEach(function(r) { if (!isNaN(r.sec)) { secs.push(r.sec); } });
+  var aS = avg(secs);
+  $('a6').textContent = aS === null ? '-' : String(Math.round(aS));
+
+  // KPI แถวที่ 2 (ผสานจาก Dashbord 01)
+  $('b1').textContent = String(pairedCount);
+  $('b1s').textContent = 'ร้อยละ ' + (L.length ? (pairedCount / L.length * 100).toFixed(1) : '0.0') + ' ของชุดข้อมูลผู้เรียน';
+  $('b1b').style.width = (L.length ? (pairedCount / L.length * 100) : 0) + '%';
+
+  $('b2').textContent = String(certCount);
+  $('b2s').textContent = 'ร้อยละ ' + (postA.length ? (certCount / postA.length * 100).toFixed(1) : '0.0') + ' ของผู้สอบ Post-test';
+  $('b2b').style.width = (postA.length ? (certCount / postA.length * 100) : 0) + '%';
+
+  $('b3').textContent = String(pracDoneCount);
+  $('b3s').textContent = 'ร้อยละ ' + (L.length ? (pracDoneCount / L.length * 100).toFixed(1) : '0.0') + ' ของผู้เรียนทั้งหมด';
+  $('b3b').style.width = (L.length ? (pracDoneCount / L.length * 100) : 0) + '%';
+
+  $('b4').textContent = String(outliers.length);
+  $('b4s').textContent = outliers.length ? 'คลิกแท็บ 3 เพื่อตรวจสอบ' : 'ข้อมูลปกติทั้งหมด';
+
+  // กล่องสรุปภาพรวมผู้บริหาร
+  $('sm1').textContent = nL ? nL + ' คน' : '-';
+  if (aPre !== null && aPost !== null) {
+    var dl = aPost - aPre;
+    $('sm2').textContent = fx(aPre, 0) + '% → ' + fx(aPost, 0) + '%';
+    $('sm3').textContent = (dl >= 0 ? '+' : '') + dl.toFixed(1);
+    $('smt').textContent = 'คะแนนเฉลี่ยของผู้เรียนเปลี่ยนจาก ' + fx(aPre, 1) + '% ในการทดสอบก่อนเรียน เป็น ' + fx(aPost, 1) + '% ในการทดสอบหลังเรียน (' + (dl >= 0 ? 'เพิ่มขึ้น ' : 'ลดลง ') + Math.abs(dl).toFixed(1) + ' จุดเปอร์เซ็นต์) มีผู้สอบครบทั้งคู่ ' + pairedCount + ' ราย และผ่านเกณฑ์เกียรติบัตร ' + certCount + ' ราย';
+  } else {
+    $('sm2').textContent = '-'; $('sm3').textContent = '-';
+    $('smt').textContent = 'ยังมีข้อมูลไม่เพียงพอสำหรับเปรียบเทียบผลก่อนเรียนและหลังเรียน';
+  }
+  if (aG === null) {
+    $('sm4').textContent = '-'; $('sm4s').textContent = 'ระดับพัฒนาการ';
+  } else {
+    $('sm4').textContent = aG.toFixed(2);
+    $('sm4s').textContent = 'ระดับพัฒนาการ: ' + (aG >= 0.7 ? 'สูง' : (aG >= 0.3 ? 'ปานกลาง' : 'ต่ำ'));
+  }
+
+  // กราฟหลัก 3 ตัว + กราฟระดับ <g>
+  ch1 = draw(ch1, 'ac1', ['Pre-test', 'Practice', 'Post-test'], [aPre === null ? 0 : +aPre.toFixed(1), aPrac === null ? 0 : +aPrac.toFixed(1), aPost === null ? 0 : +aPost.toFixed(1)], ['#3B82F6', '#8B5CF6', '#10B981'], false, 100);
+
+  var top = 0; d.forEach(function(r) { if (r.total > top) { top = r.total; } if (r.score > top) { top = r.score; } });
+  var bins = [], labels = [];
+  Array.apply(null, Array(top + 1)).forEach(function(_, i) { bins.push(0); labels.push(String(i)); });
+  d.forEach(function(r) { if (bins[r.score] !== undefined) { bins[r.score]++; } });
+  var col = labels.map(function(_, j) { var p = top ? j / top : 0; return p >= 0.5 ? (p >= 0.8 ? '#10B981' : '#F59E0B') : '#EF4444'; });
+  ch2 = draw(ch2, 'ac2', labels, bins, col, false, 0);
+
+  var wc = {};
+  d.forEach(function(r) {
+    String(r.wrong || '').split(',').forEach(function(w) {
+      var x = w.trim();
+      if (x === '' || x === '-' || x.toLowerCase() === 'none') { return; }
+      wc[x] = (wc[x] || 0) + 1;
+    });
+  });
+  var wk = Object.keys(wc).sort(function(a, b) { return wc[b] - wc[a]; }).slice(0, 8);
+  $('ma-nw').style.display = wk.length ? 'none' : 'block';
+  $('ma-cv3').style.display = wk.length ? 'block' : 'none';
+  if (wk.length) { ch3 = draw(ch3, 'ac3', wk, wk.map(function(k) { return wc[k]; }), '#F97316', true, 0); }
+
+  ch4 = draw(ch4, 'ac4', ['ต่ำ (< 0.30)', 'ปานกลาง (0.30–0.69)', 'สูง (≥ 0.70)'], [gLow, gMid, gHigh], ['#EF4444', '#F59E0B', '#10B981'], false, 0);
+
+  // แท็บ 1: ตารางผู้เรียนรายบุคคล
+  L.sort(function(a, b) { return (b.last.ts || 0) - (a.last.ts || 0); });
+  var tb = $('ma-tb'); tb.innerHTML = '';
+  if (!L.length) {
+    var tr0 = h('tr'), td0 = h('td', 'ยังไม่มีข้อมูลตามเงื่อนไขที่เลือก'); td0.colSpan = 11; tr0.appendChild(td0); tb.appendChild(tr0);
+  } else {
+    function cell(r) { return r ? r.score + '/' + r.total + ' (' + pc(r).toFixed(0) + '%)' : '-'; }
+    L.forEach(function(s) {
+      var tr = h('tr');
+      tr.appendChild(h('td', mask(s.name, s.id)));
+      tr.appendChild(h('td', String(s.list.length)));
+      tr.appendChild(h('td', cell(s.pre)));
+
+      var tdPrac = h('td');
+      tdPrac.innerHTML = s.prac ? '<span class="badge b-ok">' + s.prac.score + '/' + s.prac.total + '</span>' : '<span class="badge b-warn">รอฝึก</span>';
+      tr.appendChild(tdPrac);
+
+      tr.appendChild(h('td', cell(s.post)));
+      var gt = s.gain === null ? '-' : (s.gain > 0 ? '+' : '') + s.gain;
+      tr.appendChild(h('td', gt, s.gain === null ? '' : (s.gain > 0 ? 'pos' : (s.gain < 0 ? 'neg' : ''))));
+      tr.appendChild(h('td', s.g === null ? '-' : s.g.toFixed(2), s.g === null ? '' : (s.g > 0 ? 'pos' : (s.g < 0 ? 'neg' : ''))));
+
+      var tdCert = h('td');
+      if (s.post && pc(s.post) >= 80) {
+        tdCert.innerHTML = '<span class="badge b-ok">🏆 ผ่านเกณฑ์</span>';
+      } else if (s.post) {
+        tdCert.innerHTML = '<span class="badge b-warn">ยังไม่ถึง 80%</span>';
+      } else {
+        tdCert.innerHTML = '<span class="badge b-info">รอสอบหลังเรียน</span>';
+      }
+      tr.appendChild(tdCert);
+
+      tr.appendChild(h('td', s.cnt ? String(Math.round(s.sum / s.cnt)) : '-'));
+      tr.appendChild(h('td', s.last.ts ? fmtTime(s.last.ts) : '-'));
+      tr.appendChild(h('td', s.last.dev || '-'));
+      tb.appendChild(tr);
+    });
+  }
+
+  // แท็บ 3: กล่องแจ้งเตือนความผิดปกติ
+  var outBox = $('ma-outliers-box');
+  if (!outliers.length) {
+    outBox.innerHTML = '<div style="background:#f0fdf4;border:1px solid #86efac;padding:16px;border-radius:16px;color:#166534;font-weight:600;">✅ ไม่พบความผิดปกติของข้อมูลในชุดข้อมูลปัจจุบัน</div>';
+  } else {
+    outBox.innerHTML = outliers.map(function(o, i) {
+      return '<div style="background:#fff1f2;border:1px solid #fecdd3;padding:12px 16px;border-radius:16px;margin-bottom:10px;color:#881337;">' +
+        '<strong>' + (i + 1) + '. ' + mask(o.name, o.id) + ':</strong> ' + o.msg + '</div>';
+    }).join('');
+  }
+}
+
+// ระบบสลับแท็บย่อย
+document.querySelectorAll('#mad .sub-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#mad .sub-tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var target = btn.getAttribute('data-pane');
+    document.querySelectorAll('#mad .tab-pane').forEach(function(p) {
+      p.classList.toggle('active', p.id === target);
+    });
+  });
+});
+
+// ฟังก์ชันส่งออก CSV
+function downloadCsv(filename, csvRows) {
+  var csvContent = "\ufeff" + csvRows.map(function(r) {
+    return r.map(function(cell) {
+      var str = String(cell === null || cell === undefined ? "" : cell).replace(/"/g, '""');
+      return '"' + str + '"';
+    }).join(",");
+  }).join("\n");
+  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+$('ma-exp-paired').addEventListener('click', function() {
+  var out = [["ลำดับ", "ผู้เรียน", "บทเรียน", "จำนวนครั้งที่ทำ", "Pre_Score", "Pre_Total", "Post_Score", "Post_Total", "Gain", "Hake_g", "เวลาเฉลี่ย_วินาที", "อุปกรณ์"]];
+  lastLearnerList.forEach(function(s, i) {
+    out.push([
+      i + 1,
+      mask(s.name, s.id),
+      s.lesson,
+      s.list.length,
+      s.pre ? s.pre.score : "",
+      s.pre ? s.pre.total : "",
+      s.post ? s.post.score : "",
+      s.post ? s.post.total : "",
+      s.gain !== null ? s.gain : "",
+      s.g !== null ? s.g.toFixed(4) : "",
+      s.cnt ? Math.round(s.sum / s.cnt) : "",
+      s.last.dev || ""
+    ]);
+  });
+  downloadCsv("Malay_Paired_PrePost_" + new Date().toISOString().slice(0, 10) + ".csv", out);
+});
+
+$('ma-exp-raw').addEventListener('click', function() {
+  var out = [["เวลาบันทึก", "ผู้เรียน", "บทเรียน", "ประเภทการทดสอบ", "คะแนน", "คะแนนเต็ม", "เวลาที่ใช้_วินาที", "ข้อที่ตอบผิด", "อุปกรณ์"]];
+  lastFilteredRows.forEach(function(r) {
+    out.push([
+      r.ts ? r.ts.toLocaleString('th-TH') : "",
+      mask(r.name, r.id),
+      r.lesson,
+      r.type,
+      r.score,
+      r.total,
+      isNaN(r.sec) ? "" : r.sec,
+      r.wrong,
+      r.dev
+    ]);
+  });
+  downloadCsv("Malay_Raw_Logs_" + new Date().toISOString().slice(0, 10) + ".csv", out);
+});
+
+// Event Listeners
+$('ma-lesson').addEventListener('change', render);
+$('ma-type').addEventListener('change', render);
+$('ma-device').addEventListener('change', render);
+$('ma-search').addEventListener('input', render);
+$('ma-clean-test').addEventListener('change', render);
+$('ma-pdpa-mask').addEventListener('change', render);
+$('ma-rf').addEventListener('click', load);
+
+// ข้อมูลสำรอง (Fallback Snapshot) จาก Malay Dashbord out
+var LESSON = 'บทที่ 1: การทักทายและการแนะนำตัว';
+function S(ts, id, name, type, score, sec, wrong, dev) {
+  return { c: [{ v: ts }, { v: id }, { v: name }, { v: LESSON }, { v: type }, { v: score }, { v: 6 }, {}, { v: sec }, {}, {}, {}, { v: wrong }, { v: dev }] };
+}
+var SNAP = {
+  status: 'ok',
+  table: {
+    rows: [
+      S('21/11/2026, 14:28:04', '4896325', 'สุวรรณา ชื่นใจ', 'Pre-test', 4, 12, 'Khabar baik, Terima kasih', 'Desktop'),
+      S('21/11/2026, 14:28:51', '4896325', 'สุวรรณา ชื่นใจ', 'Post-test', 3, 28, 'Apa khabar?, Khabar baik, Nama saya...', 'Desktop'),
+      S('21/11/2026, 14:42:58', '5432696', 'สุไลมาน สมาแฮ', 'Pre-test', 6, 14, 'None', 'Desktop'),
+      S('21/11/2026, 14:44:00', '5432696', 'สุไลมาน สมาแฮ', 'Post-test', 6, 19, 'None', 'Desktop'),
+      S('21/11/2026, 15:27:13', '4896325', 'สุไลมาน สมาแฮ', 'Pre-test', 3, 11, 'Terima kasih, Sama-sama, Nama saya...', 'Desktop'),
+      S('21/11/2026, 15:27:39', '4896325', 'สุไลมาน สมาแฮ', 'Practice', 3, 11, 'Apa khabar?, Terima kasih, Sama-sama', 'Desktop'),
+      S('21/11/2026, 15:27:58', '4896325', 'สุไลมาน สมาแฮ', 'Post-test', 6, 12, 'None', 'Desktop'),
+      S('21/11/2026, 15:58:22', '4896325', 'สุวรรณา ชื่นใจ', 'Pre-test', 3, 14, 'Apa khabar?, Khabar baik, Selamat pagi', 'Desktop'),
+      S('21/11/2026, 16:17:44', '9568256', 'Wan Wan', 'Pre-test', 0, 10, 'Apa khabar?, Khabar baik, Terima kasih, Sama-sama, Selamat pagi, Nama saya...', 'Desktop'),
+      S('21/11/2026, 16:18:22', '3434355', 'Sight Wan', 'Post-test', 6, 14, 'None', 'Desktop')
+    ]
+  }
+};
+
+window.maCb(SNAP);
+$('ma-st').textContent = '⏳ แสดงข้อมูลสำรอง ณ 21 พ.ย. 2026 กำลังเชื่อมต่อชีต...';
+load();
+setInterval(load, REFRESH_MS);
+if (document.fonts && document.fonts.load) {
+  document.fonts.load("16px Sarabun", "ภาษามลายู").then(function() { render(); });
+}
+/*]]>*/
+</script>
+</body>
+</html>
